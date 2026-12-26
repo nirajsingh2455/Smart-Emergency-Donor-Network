@@ -1,0 +1,154 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | BloodCare</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <a class="side-brand" href="/dashboard">
+      <span>✚</span> BloodCare
+    </a>
+
+    <div class="sidebar-label">MAIN MENU</div>
+
+    <nav>
+      <a class="active" href="/dashboard">
+        <span>▦</span> Dashboard
+      </a>
+      <a href="/donors">
+        <span>♙</span> View Donors
+      </a>
+      <a href="/add-donor">
+        <span>＋</span> Add Donor
+      </a>
+      <a href="/emergency">
+        <span>⚑</span> Emergency Requests
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-mini">
+        <div class="admin-avatar">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <small>System account</small>
+        </div>
+      </div>
+      <button id="logoutBtn" class="logout-btn">
+        ↪ Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">BLOODCARE / OVERVIEW</p>
+        <h1>Dashboard</h1>
+        <p class="dashboard-subtitle">
+          Monitor donor records and blood group availability.
+        </p>
+      </div>
+
+      <div class="user-pill">
+        <span class="online-dot"></span>
+        Administrator
+      </div>
+    </header>
+
+    <section class="welcome-banner">
+      <div>
+        <p class="banner-label">BLOODCARE MANAGEMENT SYSTEM</p>
+        <h2>Every donor can make a difference.</h2>
+        <p>Manage donor information and monitor blood availability.</p>
+      </div>
+      <div class="banner-icon">✚</div>
+    </section>
+
+    <section class="stat-grid">
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Total donors</span>
+          <div class="stat-icon donor-icon">♙</div>
+        </div>
+        <strong id="totalDonors">—</strong>
+        <small>Registered donor records</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Blood groups</span>
+          <div class="stat-icon group-icon">✚</div>
+        </div>
+        <strong>8</strong>
+        <small>Supported blood types</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Open emergency requests</span>
+          <div class="stat-icon emergency-icon">⚑</div>
+        </div>
+        <strong id="requestCount">—</strong>
+        <small>Requests awaiting attention</small>
+      </article>
+
+    </section>
+
+    <section class="panel inventory-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BLOOD INVENTORY</p>
+          <h2>Blood group availability</h2>
+          <p class="section-description">
+            Donor records grouped by blood type.
+          </p>
+        </div>
+        <a class="text-link" href="/donors">View all donors →</a>
+      </div>
+
+      <div id="inventory" class="inventory-grid"></div>
+      <div id="lowAlert" class="alert hidden"></div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ANALYTICS</p>
+          <h2>Donor distribution</h2>
+          <p class="section-description">
+            Distribution of registered donors across blood groups.
+          </p>
+        </div>
+        <span class="chart-tag">Blood group analysis</span>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="bloodChart"></canvas>
+      </div>
+    </section>
+
+    <p id="pageMessage" class="form-message"></p>
+
+    <footer class="dashboard-footer">
+      BloodCare Management System
+      <span>Donor information should be verified by authorized staff.</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

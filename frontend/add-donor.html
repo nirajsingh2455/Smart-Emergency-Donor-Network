@@ -1,0 +1,184 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Donor | BloodCare</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a class="side-brand" href="/dashboard">
+      <span>✚</span> BloodCare
+    </a>
+
+    <nav>
+      <a href="/dashboard">▦ Dashboard</a>
+      <a href="/donors">♙ View Donors</a>
+      <a class="active" href="/add-donor">＋ Add Donor</a>
+      <a href="/emergency">⚑ Emergency Requests</a>
+    </nav>
+
+    <button id="logoutBtn" class="logout-btn">
+      ↪ Logout
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DONOR MANAGEMENT</p>
+        <h1 id="formTitle">Add a blood donor</h1>
+        <p class="dashboard-subtitle">
+          Register donor information and maintain accurate records.
+        </p>
+      </div>
+
+      <a class="btn btn-light" href="/donors">
+        ← Back to donors
+      </a>
+    </header>
+
+    <!-- Form Section -->
+    <section class="panel add-donor-panel">
+
+      <div class="add-donor-heading">
+        <div>
+          <h2>Donor Information</h2>
+          <p>Enter the donor's details in the fields below.</p>
+        </div>
+        <span class="form-icon">✚</span>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <form id="donorForm" class="form-grid add-donor-grid">
+
+        <label class="span-2">
+          Full Name
+          <span class="field-required">*</span>
+          <input
+            name="name"
+            type="text"
+            required
+            maxlength="100"
+            placeholder="Enter donor's full name"
+          >
+        </label>
+
+        <label>
+          Blood Group
+          <span class="field-required">*</span>
+          <select name="blood_group" required>
+            <option value="">Select blood group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+          </select>
+        </label>
+
+        <label>
+          Age
+          <input
+            name="age"
+            type="number"
+            min="18"
+            max="65"
+            placeholder="Enter age"
+          >
+        </label>
+
+        <label>
+          Gender
+          <select name="gender">
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>
+          Phone Number
+          <input
+            name="phone"
+            type="tel"
+            maxlength="15"
+            placeholder="Enter phone number"
+          >
+        </label>
+
+        <label>
+          City
+          <input
+            name="city"
+            type="text"
+            maxlength="50"
+            placeholder="Enter city"
+          >
+        </label>
+
+        <label>
+          Last Donation Date
+          <input
+            name="last_donation"
+            type="date"
+          >
+        </label>
+
+        <label class="span-2">
+          Address
+          <textarea
+            name="address"
+            rows="4"
+            placeholder="Enter complete address"
+          ></textarea>
+        </label>
+
+        <div class="span-2 add-donor-actions">
+          <button
+            class="btn btn-primary"
+            type="submit"
+            id="saveBtn"
+          >
+            Save Donor
+          </button>
+
+          <a class="btn btn-light" href="/donors">
+            Cancel
+          </a>
+        </div>
+
+        <p
+          id="formMessage"
+          class="form-message span-2"
+          role="alert"
+        ></p>
+
+      </form>
+    </section>
+
+    <footer class="dashboard-footer">
+      BloodCare Management System
+    </footer>
+
+  </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/add-donor.js"></script>
+
+</body>
+</html>

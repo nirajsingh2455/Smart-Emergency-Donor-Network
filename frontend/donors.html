@@ -1,0 +1,164 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donor Management | BloodCare</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a class="side-brand" href="/dashboard">
+      <span>✚</span> BloodCare
+    </a>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <nav>
+      <a href="/dashboard">
+        <span>▦</span> Dashboard
+      </a>
+
+      <a class="active" href="/donors">
+        <span>♙</span> View Donors
+      </a>
+
+      <a href="/add-donor">
+        <span>＋</span> Add Donor
+      </a>
+
+      <a href="/emergency">
+        <span>⚑</span> Emergency Requests
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-mini">
+        <div class="admin-avatar">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <small>BloodCare Management</small>
+        </div>
+      </div>
+
+      <button id="logoutBtn" class="logout-btn">
+        ↪ Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DONOR MANAGEMENT</p>
+        <h1>Blood Donors</h1>
+        <p class="dashboard-subtitle">
+          Manage, search and maintain registered blood donor records.
+        </p>
+      </div>
+
+      <a class="btn btn-primary" href="/add-donor">
+        ＋ Add New Donor
+      </a>
+    </header>
+
+    <!-- Donor Directory -->
+    <section class="panel donor-panel">
+
+      <div class="section-heading">
+        <div>
+          <h2>Donor Directory</h2>
+          <p class="section-description">
+            Search and manage your registered donors.
+          </p>
+        </div>
+
+        <span class="chart-tag">DONOR DATABASE</span>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="toolbar donor-toolbar">
+
+        <label class="donor-search">
+          Search donors
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Name, city, blood group or phone"
+          >
+        </label>
+
+        <label class="donor-filter">
+          Blood group
+          <select id="groupFilter">
+            <option value="">All blood groups</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+          </select>
+        </label>
+
+        <button id="searchBtn" class="btn btn-dark donor-search-btn">
+          Search
+        </button>
+
+      </div>
+
+      <!-- Donor Table -->
+      <div class="table-wrap donor-table-wrap">
+        <table class="donor-table">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Donor</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Blood Group</th>
+              <th>Phone</th>
+              <th>City</th>
+              <th>Last Donation</th>
+              <th>Reminder</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="donorRows">
+            <tr>
+              <td colspan="10">Loading donors...</td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+      <p id="donorMessage" class="form-message"></p>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <p>© 2026 BloodCare Management System</p>
+      <span>Donor records and management</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/donors.js"></script>
+
+</body>
+</html>
